@@ -48,6 +48,7 @@ namespace Shashmaty.View
         private static bool _initialized;
         private static Texture2D _ringTexture;
         private static Texture2D _discTexture;
+        private static Texture2D _dustTexture;
         private static Texture2D _squareTexture;
         private static Texture2D _bgGradient;
 
@@ -177,6 +178,39 @@ namespace Shashmaty.View
             get { return Lit("checker_black_accent", Hex("#CADCFF"), 0.62f, 0.74f, Hex("#2C4A86"), 0.25f); }
         }
 
+        /// <summary>Материал шашки, уже использовавшей катапульту: заметная пыльная текстура.</summary>
+        public static Material CheckerWhiteDusted
+        {
+            get
+            {
+                Material m = Lit("checker_white_dusted", Hex("#9F7755"), 0.04f, 0.24f,
+                    rim: Hex("#FFE2BA"), rimStrength: 0.16f);
+                m.SetTexture("_MainTex", DustTexture);
+                return m;
+            }
+        }
+
+        public static Material CheckerWhiteAccentDusted
+        {
+            get { return Lit("checker_white_accent_dusted", Hex("#D1B58B"), 0.18f, 0.32f, Hex("#4A3A28"), 0.22f); }
+        }
+
+        public static Material CheckerBlackDusted
+        {
+            get
+            {
+                Material m = Lit("checker_black_dusted", Hex("#596078"), 0.04f, 0.24f,
+                    rim: Hex("#D9D0BD"), rimStrength: 0.16f);
+                m.SetTexture("_MainTex", DustTexture);
+                return m;
+            }
+        }
+
+        public static Material CheckerBlackAccentDusted
+        {
+            get { return Lit("checker_black_accent_dusted", Hex("#BBB1A1"), 0.18f, 0.32f, Hex("#3C3B3D"), 0.22f); }
+        }
+
         public static Material BoardLight
         {
             get { return Lit("board_light", Hex("#E6D4B0"), 0.03f, 0.4f); }
@@ -225,6 +259,15 @@ namespace Shashmaty.View
             }
         }
 
+        public static Texture2D DustTexture
+        {
+            get
+            {
+                if (_dustTexture == null) _dustTexture = BuildDustTexture(128);
+                return _dustTexture;
+            }
+        }
+
         public static Texture2D SquareTexture
         {
             get
@@ -269,6 +312,37 @@ namespace Shashmaty.View
                     float fill = (1f - Smooth(0.35f, 0.78f, r)) * 0.20f;
                     float alpha = Mathf.Clamp01(ring + halo + fill);
                     pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
+                }
+            }
+            tex.SetPixels(pixels);
+            tex.Apply();
+            return tex;
+        }
+
+        /// <summary>
+        /// Пыльная крапчатая текстура для использованной в катапульте шашки. Рисуется
+        /// процедурно, поэтому одинаково доступна и в Windows-, и в Android-сборке.
+        /// </summary>
+        private static Texture2D BuildDustTexture(int size)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Repeat;
+            tex.filterMode = FilterMode.Bilinear;
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float u = (x + 0.5f) / size;
+                    float v = (y + 0.5f) / size;
+                    float cloud = Mathf.PerlinNoise(u * 5.3f + 1.7f, v * 5.3f + 9.2f);
+                    float grain = Mathf.PerlinNoise(u * 23f + 4.1f, v * 23f + 2.6f);
+                    float speck = Mathf.PerlinNoise(u * 41f + 17.3f, v * 41f + 31.7f);
+                    float shade = 0.68f + 0.26f * cloud + 0.10f * grain;
+                    if (speck > 0.68f) shade *= 0.55f;
+                    else if (speck < 0.22f) shade = Mathf.Min(1.08f, shade * 1.25f);
+                    shade = Mathf.Clamp01(shade);
+                    pixels[y * size + x] = new Color(shade, shade * 0.95f, shade * 0.84f, 1f);
                 }
             }
             tex.SetPixels(pixels);

@@ -25,6 +25,7 @@ namespace Shashmaty.View
         private Vector3 _landBase;
         private bool _removing;
         private float _spawnTime = -10f;
+        private bool _dusted;
 
         public Transform Visual { get { return _visual; } }
 
@@ -55,6 +56,33 @@ namespace Shashmaty.View
             if (!selected)
             {
                 _landTime = -10f;
+            }
+        }
+
+        /// <summary>Включает/снимает заметную пыльную текстуру использованной в катапульте шашки.</summary>
+        public void SetDusted(bool dusted)
+        {
+            if (_dusted == dusted) return;
+            _dusted = dusted;
+            ApplyDustAppearance();
+        }
+
+        private void ApplyDustAppearance()
+        {
+            if (_visual == null) return;
+            if (Type != PieceType.Checker && Type != PieceType.Damka) return;
+            bool white = Owner == PlayerColor.White;
+            Material body = white ? Theme.CheckerWhite : Theme.CheckerBlack;
+            Material accent = white ? Theme.CheckerWhiteAccent : Theme.CheckerBlackAccent;
+            Material dustBody = white ? Theme.CheckerWhiteDusted : Theme.CheckerBlackDusted;
+            Material dustAccent = white ? Theme.CheckerWhiteAccentDusted : Theme.CheckerBlackAccentDusted;
+            foreach (Renderer renderer in _visual.GetComponentsInChildren<Renderer>(true))
+            {
+                Material current = renderer.sharedMaterial;
+                if (current == body || current == dustBody)
+                    renderer.sharedMaterial = _dusted ? dustBody : body;
+                else if (current == accent || current == dustAccent)
+                    renderer.sharedMaterial = _dusted ? dustAccent : accent;
             }
         }
 
@@ -142,6 +170,7 @@ namespace Shashmaty.View
             _removing = false;
 
             PieceModelBuilder.Build(this, _visual);
+            ApplyDustAppearance();
         }
     }
 

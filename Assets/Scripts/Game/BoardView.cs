@@ -574,6 +574,7 @@ namespace Shashmaty.View
                 bool dusted = snapshot.CatapultEnabled
                     && (view.Type == PieceType.Checker || view.Type == PieceType.Damka)
                     && System.Array.IndexOf(snapshot.CatapultUsedIds, pair.Key) >= 0;
+                view.SetDusted(dusted);
                 GameObject marker;
                 if (!_dustMarkers.TryGetValue(pair.Key, out marker) || marker == null)
                 {
