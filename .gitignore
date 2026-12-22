@@ -1,0 +1,35 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uild/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+Tests/**/bin/
+Tests/**/obj/
+
+# Hand-written project files needed to build from source on GitHub
+!Portable/Shashmaty.Desktop/Shashmaty.Desktop.csproj
+!Tests/Shashmaty.CoreTests/Shashmaty.CoreTests.csproj
+!Tests/UnityCompileCheck/UnityCompileCheck.csproj
+
+# Local caches, test output and unpacked builds (not for the source repository)
+Artifacts/
+.utmp/
+Export/
+bin/
+Dist/*
+!Dist/Shashmaty-Android.apk
+!Dist/Shashmaty-Setup-1.0.0.exe
+!Dist/Shashmaty-Windows.zip
+!Dist/Shashmaty-Unity-Project.zip
