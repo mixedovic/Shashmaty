@@ -13,7 +13,7 @@
   </p>
 
   <p>
-    <a href="Dist/Shashmaty-Setup-1.0.0.exe"><img alt="Скачать установщик Windows" src="https://img.shields.io/badge/СКАЧАТЬ-Windows%20Setup-E4B96B?style=for-the-badge&amp;logo=windows11&amp;logoColor=0D192D"></a>
+    <a href="Dist/Shashmaty-Setup-1.1.0.exe"><img alt="Скачать установщик Windows" src="https://img.shields.io/badge/СКАЧАТЬ-Windows%20Setup-E4B96B?style=for-the-badge&amp;logo=windows11&amp;logoColor=0D192D"></a>
     <a href="Dist/Shashmaty-Android.apk"><img alt="Скачать Android APK" src="https://img.shields.io/badge/СКАЧАТЬ-Android%20APK-2DD4BF?style=for-the-badge&amp;logo=android&amp;logoColor=0D192D"></a>
   </p>
 </div>
@@ -72,7 +72,7 @@
 
 | | Windows | Android |
 |:---:|:---|:---|
-| **Основной файл** | [**Shashmaty-Setup-1.0.0.exe**](Dist/Shashmaty-Setup-1.0.0.exe) — 65,8 МБ | [**Shashmaty-Android.apk**](Dist/Shashmaty-Android.apk) — 37,7 МБ |
+| **Основной файл** | [**Shashmaty-Setup-1.1.0.exe**](Dist/Shashmaty-Setup-1.1.0.exe) — 65,8 МБ | [**Shashmaty-Android.apk**](Dist/Shashmaty-Android.apk) — 37,7 МБ |
 | **Требования** | Windows 10 (1607+) или Windows 11, x64 | Android 8.0+, armv7 или arm64 |
 | **Установка** | Запустить установщик и подтвердить UAC | Разрешить установку из неизвестных источников и открыть APK |
 | **Без установки** | [Shashmaty-Windows.zip](Dist/Shashmaty-Windows.zip) — распаковать и запустить `Shashmaty.exe` | — |
@@ -247,6 +247,6 @@ Shashmaty/
 ---
 
 <div align="center">
-  <p><b>Шашматы</b> · версия 1.0.0 · Windows / Android</p>
+  <p><b>Шашматы</b> · версия 1.1.0 · Windows / Android</p>
   <p>Автор: <b>mixed!</b> / MixedovicGames · Сделано с помощью DeepSeek Harness</p>
 </div>
